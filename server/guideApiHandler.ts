@@ -1,7 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { generateGuideAnswer } from './geminiGuide';
+import { getLocalizedErrorMessage, parseStoredLanguage } from '../src/guide/language';
 import { createRateLimiter, validateGuideRequest } from '../src/guide/security';
 import type { GuideApiErrorResponse } from '../src/guide/types';
+import type { Language } from '../src/types/civic';
 
 const MAX_BODY_BYTES = 24 * 1024;
 
@@ -207,11 +209,19 @@ export default async function handler(
     return;
   }
 
+  const reqLang: Language =
+    parsedBody.value && typeof parsedBody.value === 'object' && 'lang' in parsedBody.value
+      ? parseStoredLanguage(String((parsedBody.value as { lang?: unknown }).lang ?? ''))
+      : 'en';
+
   const validated = validateGuideRequest(parsedBody.value);
   if (!validated.ok) {
     const body: GuideApiErrorResponse = {
       code: validated.code,
-      error: validated.message,
+      error:
+        reqLang === 'ne'
+          ? getLocalizedErrorMessage(validated.code, 'ne')
+          : validated.message,
     };
     sendJson(res, validated.code === 'payload_too_large' ? 413 : 400, body);
     return;
@@ -240,7 +250,7 @@ export default async function handler(
     );
     const body: GuideApiErrorResponse = {
       code: 'upstream_error',
-      error: 'Something went wrong while preparing your answer. Please try again in a moment.',
+      error: getLocalizedErrorMessage('upstream_error', validated.value.lang),
     };
     sendJson(res, 500, body);
   }

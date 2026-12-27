@@ -84,6 +84,7 @@ export interface GuideKnowledgeBundle {
   routes: GuideKnowledgeRoute[];
   docs: GuideKnowledgeDoc[];
   allowedLinksByHref: Map<string, GuideLink>;
+  localizedLabelsByHref?: Map<string, { en: string; ne: string }>;
   validProviderSlugs: Set<string>;
   validServiceKeys: Set<string>; // `${providerSlug}/${serviceSlug}`
   source: 'supabase+local' | 'local';

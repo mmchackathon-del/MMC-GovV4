@@ -18,6 +18,7 @@ import {
   buildServiceUrl,
   parseServiceHash,
 } from './utils/serviceDirectoryLogic';
+import { APP_LANGUAGE_STORAGE_KEY, parseStoredLanguage } from './guide/language';
 import { parseIssueIdFromUrl } from './utils/homeDashboardLogic';
 import type {
   CivicIssue,
@@ -167,10 +168,18 @@ function RouteFallback() {
   );
 }
 
+function loadSavedLanguage(): Language {
+  try {
+    return parseStoredLanguage(window.localStorage.getItem(APP_LANGUAGE_STORAGE_KEY));
+  } catch {
+    return 'en';
+  }
+}
+
 function AppShell() {
   const { isPasswordRecovery } = useAuth();
   const [parsed, setParsed] = useState<ParsedRoute>(parseLocationHash);
-  const [lang, setLang] = useState<Language>('en');
+  const [lang, setLang] = useState<Language>(loadSavedLanguage);
   const [selectedWard, setSelectedWard] = useState<number | 'all'>('all');
   const [issues, setIssues] = useState<CivicIssue[]>(INITIAL_DEMO_ISSUES);
   const [updates, setUpdates] = useState<CivicUpdate[]>(INITIAL_CIVIC_UPDATES);
@@ -213,7 +222,22 @@ function AppShell() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(APP_LANGUAGE_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage errors (private browsing / quota)
+    }
   }, [lang]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === APP_LANGUAGE_STORAGE_KEY) {
+        setLang(parseStoredLanguage(event.newValue));
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {

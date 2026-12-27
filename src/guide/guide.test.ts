@@ -2,10 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildKnowledgeBundle,
+  formatAllowedRoutesList,
   GUIDE_ROUTES,
   retrieveRelevantKnowledge,
   validateGuideLinks,
 } from './knowledgeBase';
+import {
+  getGuideLanguageInstruction,
+  getLocalizedErrorMessage,
+  normalizeDevanagariDigits,
+  parseStoredLanguage,
+} from './language';
 import {
   createRateLimiter,
   detectPromptInjectionAttempt,
@@ -15,6 +22,7 @@ import {
   MAX_MESSAGE_LENGTH,
   validateGuideRequest,
 } from './security';
+import { buildSystemInstruction, buildUserPrompt } from '../../server/geminiGuide';
 
 test('knowledge bundle derives real routes, 4 providers, 10 services, and all 19 wards without inventing blank chairpersons', () => {
   const bundle = buildKnowledgeBundle();
@@ -183,4 +191,122 @@ test('mapUpstreamGuideError returns safe codes without leaking secrets', () => {
 
 test('GUIDE_ROUTES excludes privileged admin/officer panels', () => {
   assert.ok(!GUIDE_ROUTES.some((r) => r.id === 'admin' || r.id === 'officer'));
+});
+
+test('language helpers parse stored values and normalize Devanagari digits safely', () => {
+  assert.equal(parseStoredLanguage('ne'), 'ne');
+  assert.equal(parseStoredLanguage('en'), 'en');
+  assert.equal(parseStoredLanguage('hi'), 'en');
+  assert.equal(parseStoredLanguage(null), 'en');
+  assert.equal(normalizeDevanagariDigits('वडा ११, फोन ९८०१२३४५६७'), 'वडा 11, फोन 9801234567');
+});
+
+test('Nepali system instruction enforces Devanagari Nepali without auto-switching to English input', () => {
+  const bundle = buildKnowledgeBundle();
+  const neInstruction = getGuideLanguageInstruction('ne');
+  assert.match(neInstruction, /You are a Nepali-speaking assistant/);
+  assert.match(neInstruction, /English, Nepali, and Romanized Nepali/);
+  assert.match(neInstruction, /Devanagari Nepali/);
+  assert.match(neInstruction, /NEVER Romanized Nepali/i);
+  assert.doesNotMatch(neInstruction, /unless the user explicitly writes in the other language/i);
+
+  const sysNe = buildSystemInstruction(bundle, 'ne');
+  assert.match(sysNe, /Devanagari Nepali/);
+  assert.match(sysNe, /#\/city \| "नगर र वडा १–१९"/);
+  assert.match(sysNe, /#\/services \| "सेवा निर्देशिका"/);
+
+  const sysEn = buildSystemInstruction(bundle, 'en');
+  assert.match(sysEn, /Respond naturally and clearly in English\./);
+  assert.doesNotMatch(sysEn, /You are a Nepali-speaking assistant/);
+});
+
+test('buildUserPrompt reinforces selected language even when prior history is in another language', () => {
+  const bundle = buildKnowledgeBundle();
+  const promptNe = buildUserPrompt({
+    request: {
+      message: 'How do I report a pothole?',
+      history: [
+        { role: 'user', text: 'Where is the services page?' },
+        { role: 'assistant', text: 'You can browse municipal services at #/services.' },
+      ],
+      lang: 'ne',
+      currentRoute: 'home',
+      hasAccountSession: false,
+    },
+    bundle,
+    flaggedInjection: false,
+  });
+
+  assert.match(promptNe, /UI language: ne/);
+  assert.match(promptNe, /FINAL REMINDER: Selected application language: Nepali \(ne\)/);
+  assert.match(promptNe, /ignore the language of earlier turns/i);
+  assert.match(promptNe, /How do I report a pothole\?/);
+
+  const promptEn = buildUserPrompt({
+    request: {
+      message: 'मेरो गुनासो कसरी ट्र्याक गर्ने?',
+      history: [
+        { role: 'user', text: 'नमस्ते' },
+        { role: 'assistant', text: 'नमस्ते! म तपाईंलाई कसरी सहयोग गर्न सक्छु?' },
+      ],
+      lang: 'en',
+      currentRoute: 'home',
+      hasAccountSession: false,
+    },
+    bundle,
+    flaggedInjection: false,
+  });
+
+  assert.match(promptEn, /UI language: en/);
+  assert.match(promptEn, /FINAL REMINDER: Selected application language: English \(en\)/);
+});
+
+test('retriever matches Devanagari digits, Romanized Nepali, and mixed English-Nepali queries', () => {
+  const bundle = buildKnowledgeBundle();
+
+  const devWard = retrieveRelevantKnowledge('वडा ११ का अध्यक्ष को हुनुहुन्छ?', bundle);
+  assert.equal(devWard[0]?.id, 'ward-11');
+
+  const romanWard = retrieveRelevantKnowledge('wada 6 ma bato bigriyo, gunaso kasari garne?', bundle);
+  assert.ok(romanWard.some((d) => d.id === 'ward-6'));
+  assert.ok(romanWard.some((d) => d.id === 'wf-submit-complaint'));
+
+  const romanTrack = retrieveRelevantKnowledge('mero gunaso BTW-1042 track kasari garne?', bundle);
+  assert.ok(romanTrack.some((d) => d.id === 'wf-track-complaint'));
+
+  const mixedQuery = retrieveRelevantKnowledge('ward 6 मा जन्म दर्ता कहाँ गर्ने?', bundle);
+  assert.ok(mixedQuery.some((d) => d.id === 'ward-6'));
+  assert.ok(mixedQuery.some((d) => d.id.includes('civil-registration-vital-records')));
+
+  const romanDao = retrieveRelevantKnowledge('nagarikta ra passport kaha bata banxa?', bundle);
+  assert.ok(romanDao.some((d) => d.id === 'provider-dao-rupandehi'));
+});
+
+test('formatAllowedRoutesList returns localized Nepali labels when lang is ne', () => {
+  const bundle = buildKnowledgeBundle();
+  const neRoutes = formatAllowedRoutesList(bundle, 'ne');
+  assert.match(neRoutes, /#\/services \| "सेवा निर्देशिका"/);
+  assert.match(neRoutes, /#\/city \| "नगर र वडा १–१९"/);
+  assert.match(neRoutes, /#\/services\/dao-rupandehi \| "जिल्ला प्रशासन कार्यालय, रूपन्देही"/);
+  assert.match(neRoutes, /#\/services\/butwal-municipal-executive\/civil-registration-vital-records \| "घटना दर्ता तथा नागरिक सिफारिस"/);
+
+  const enRoutes = formatAllowedRoutesList(bundle, 'en');
+  assert.match(enRoutes, /#\/services \| "Services Directory"/);
+});
+
+test('mapUpstreamGuideError and getLocalizedErrorMessage return Devanagari Nepali errors when lang is ne', () => {
+  const neTimeout = mapUpstreamGuideError({ name: 'APIConnectionTimeoutError', message: 'timeout' }, 'ne');
+  assert.equal(neTimeout.code, 'timeout');
+  assert.match(neTimeout.message, /[\u0900-\u097F]/);
+
+  const neQuota = mapUpstreamGuideError({ status: 429, message: 'RESOURCE_EXHAUSTED' }, 'ne');
+  assert.equal(neQuota.code, 'upstream_quota');
+  assert.match(neQuota.message, /[\u0900-\u097F]/);
+
+  const neRate = getLocalizedErrorMessage('rate_limited', 'ne', 15);
+  assert.match(neRate, /15/);
+  assert.match(neRate, /सेकेन्ड/);
+
+  const neNetwork = getLocalizedErrorMessage('network_error', 'ne');
+  assert.match(neNetwork, /गाइड सेवामा जडान/);
 });

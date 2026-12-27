@@ -18,6 +18,7 @@ import {
 } from '../data/phase2Data';
 import { BUTWAL_WARDS, REFERENCE_LANDMARKS } from '../data/wards';
 import type { Language, PageRoute, ServiceItem, ServiceProvider } from '../types/civic';
+import { normalizeDevanagariDigits } from './language';
 import {
   buildFallbackProviders,
   buildProviderUrl,
@@ -324,6 +325,7 @@ export function buildKnowledgeBundle(options?: {
   const source = options?.source ?? 'local';
 
   const allowedLinksByHref = new Map<string, GuideLink>();
+  const localizedLabelsByHref = new Map<string, { en: string; ne: string }>();
   const validProviderSlugs = new Set<string>();
   const validServiceKeys = new Set<string>();
   const docs: GuideKnowledgeDoc[] = [];
@@ -337,6 +339,7 @@ export function buildKnowledgeBundle(options?: {
       description: r.summary.en,
     };
     allowedLinksByHref.set(r.href, link);
+    localizedLabelsByHref.set(r.href, { en: r.title.en, ne: r.title.ne });
     docs.push({
       id: `route-${r.id}`,
       kind: 'route',
@@ -366,6 +369,7 @@ export function buildKnowledgeBundle(options?: {
       description: p.officeAddress?.en ?? p.description.en.slice(0, 120),
     };
     allowedLinksByHref.set(href, link);
+    localizedLabelsByHref.set(href, { en: p.name.en, ne: p.name.ne || p.name.en });
 
     const parts = [
       p.description.en,
@@ -415,6 +419,7 @@ export function buildKnowledgeBundle(options?: {
       description: provider ? `${provider.name.en}` : s.departmentName.en,
     };
     allowedLinksByHref.set(href, link);
+    localizedLabelsByHref.set(href, { en: s.title.en, ne: s.title.ne || s.title.en });
 
     const reqDocs =
       s.requiredDocuments && s.requiredDocuments.length > 0
@@ -604,6 +609,7 @@ export function buildKnowledgeBundle(options?: {
     routes: GUIDE_ROUTES,
     docs,
     allowedLinksByHref,
+    localizedLabelsByHref,
     validProviderSlugs,
     validServiceKeys,
     source,
@@ -636,11 +642,13 @@ export function retrieveRelevantKnowledge(
   options?: { currentRoute?: PageRoute; maxDocs?: number }
 ): GuideKnowledgeDoc[] {
   const maxDocs = options?.maxDocs ?? 10;
-  const qLower = query.toLowerCase();
-  const tokens = tokenize(query);
+  const qNormalized = normalizeDevanagariDigits(query).toLowerCase();
+  const tokens = tokenize(qNormalized);
 
-  // Detect explicit ward number mentions like "ward 6" or "वडा ६" / "वडा 6"
-  const wardMatch = qLower.match(/ward\s*(\d{1,2})/i) ?? qLower.match(/वडा\s*(\d{1,2})/);
+  // Detect explicit ward number mentions in English, Romanized Nepali, or Devanagari (e.g. "ward 6", "wada 6", "वडा ६", "वडा 6")
+  const wardMatch =
+    qNormalized.match(/(?:ward|wada|वडा)\s*[-#:]?\s*(\d{1,2})/i) ??
+    qNormalized.match(/(\d{1,2})\s*(?:no\.?|number|नम्बर)?\s*(?:ward|wada|वडा)/i);
   const mentionedWard = wardMatch ? Number.parseInt(wardMatch[1], 10) : null;
 
   const scored = bundle.docs.map((doc) => {
@@ -656,7 +664,7 @@ export function retrieveRelevantKnowledge(
     for (const kw of doc.keywords) {
       const kwLower = kw.toLowerCase();
       if (!kwLower) continue;
-      if (qLower.includes(kwLower)) {
+      if (qNormalized.includes(kwLower)) {
         score += kwLower.includes(' ') ? 14 : 7;
       } else {
         for (const tok of tokens) {
@@ -673,33 +681,56 @@ export function retrieveRelevantKnowledge(
       if (contentLower.includes(tok)) score += 1.5;
     }
 
-    // Helpful intent boosts
-    if (/birth|death|marriage|migration|vital|जन्म|विवाह|मृत्यु/.test(qLower)) {
+    // Helpful multilingual intent boosts (English, Devanagari Nepali, and Romanized Nepali)
+    if (
+      /birth|death|marriage|migration|vital|janma|bibaha|mrityu|basaisarai|sifaris|जन्म|विवाह|मृत्यु|बसाइँसराइ|सिफारिस|घटना\s*दर्ता/.test(
+        qNormalized
+      )
+    ) {
       if (doc.id.includes('vital') || doc.id.includes('civil') || doc.id === 'provider-butwal-municipal-executive') {
         score += 18;
       }
     }
-    if (/complaint|report|pothole|garbage|broken|leak|गुनासो|रिपोर्ट/.test(qLower)) {
+    if (/citizenship|nagarikta|nid|passport|pasport|rahadani|नागरिकता|परिचयपत्र|राहदानी/.test(qNormalized)) {
+      if (doc.id.includes('citizenship') || doc.id.includes('passport') || doc.id === 'provider-dao-rupandehi') {
+        score += 18;
+      }
+    }
+    if (
+      /complaint|report|pothole|garbage|broken|leak|gunaso|samasya|fohor|bato|sadak|pani|batti|dhal|गुनासो|रिपोर्ट|समस्या|फोहोर|सडक|बाटो|खानेपानी|बत्ती|ढल/.test(
+        qNormalized
+      )
+    ) {
       if (doc.id === 'wf-submit-complaint' || doc.id === 'route-complaint-new') score += 14;
       if (doc.id === 'wf-track-complaint') score += 6;
     }
-    if (/track|status|btw|ट्र्याक/.test(qLower)) {
+    if (/track|status|btw|herne|khojne|ट्र्याक|स्थिति/.test(qNormalized)) {
       if (doc.id === 'wf-track-complaint' || doc.id === 'route-dashboard') score += 16;
     }
-    if (/login|log in|sign in|register|signup|account|password|लगइन|दर्ता/.test(qLower)) {
+    if (/login|log in|sign in|register|signup|account|password|darta|khata|लगइन|दर्ता|खाता|पासवर्ड/.test(qNormalized)) {
       if (doc.id === 'wf-account-auth' || doc.id === 'wf-roles-overview') score += 14;
     }
-    if (/notice|news|tender|सूचना|समाचार/.test(qLower)) {
+    if (/notice|news|tender|suchana|samachar|bolpatra|सूचना|समाचार|बोलपत्र/.test(qNormalized)) {
       if (doc.kind === 'news' || doc.id === 'route-news') score += 10;
     }
-    if (/service|सेवा/.test(qLower) && doc.kind === 'service') {
+    if (/service|sewa|सेवा/.test(qNormalized) && doc.kind === 'service') {
       score += 4;
     }
-    if (/how does|what is hamro butwal|about|overview|features/.test(qLower)) {
+    if (/ward|wada|adhyaksha|chairperson|वडा|अध्यक्ष/.test(qNormalized)) {
+      if (doc.id === 'wf-find-ward' || doc.id === 'route-city') score += 10;
+    }
+    if (/how does|what is hamro butwal|about|overview|features|kasto|ke ho|के हो|बारे/.test(qNormalized)) {
       if (doc.id === 'wf-how-it-works' || doc.id === 'city-facts') score += 14;
     }
-    if (/emergency|police|fire|ambulance|traffic|disaster|100|101|102|103|1234/.test(qLower)) {
+    if (
+      /emergency|police|fire|ambulance|traffic|disaster|prahari|damkal|aapatkalin|vipad|100|101|102|103|1234|आपतकालीन|प्रहरी|दमकल|एम्बुलेन्स|ट्राफिक|विपद/.test(
+        qNormalized
+      )
+    ) {
       if (doc.id === 'emergency-contacts') score += 18;
+    }
+    if (/map|naksa|location|sthan|नक्सा|स्थान/.test(qNormalized)) {
+      if (doc.id === 'facilities-map' || doc.id === 'route-explore') score += 14;
     }
     if (options?.currentRoute && doc.id === `route-${options.currentRoute}`) {
       score += 2;
@@ -727,11 +758,20 @@ export function retrieveRelevantKnowledge(
 
 /**
  * Formats the complete list of valid internal routes for the model prompt.
+ * When lang === 'ne', uses Nepali route titles where available so link labels match UI language.
  */
-export function formatAllowedRoutesList(bundle: GuideKnowledgeBundle): string {
+export function formatAllowedRoutesList(
+  bundle: GuideKnowledgeBundle,
+  lang: Language = 'en'
+): string {
   const lines: string[] = [];
   for (const link of bundle.allowedLinksByHref.values()) {
-    lines.push(`- ${link.href} | "${link.label}"`);
+    const localized = bundle.localizedLabelsByHref?.get(link.href);
+    const resolvedLabel =
+      lang === 'ne'
+        ? (localized?.ne || getSuggestedLabelForLang(link.route, 'ne') || link.label)
+        : (localized?.en || link.label);
+    lines.push(`- ${link.href} | "${resolvedLabel}"`);
   }
   return lines.join('\n');
 }

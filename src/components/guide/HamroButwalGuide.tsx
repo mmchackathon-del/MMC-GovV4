@@ -19,12 +19,14 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { getLocalizedErrorMessage } from '../../guide/language';
 import { MAX_HISTORY_TURNS, MAX_MESSAGE_LENGTH } from '../../guide/security';
 import type {
   GuideApiErrorResponse,
   GuideApiRequest,
   GuideApiSuccessResponse,
   GuideChatTurn,
+  GuideErrorCode,
   GuideLink,
 } from '../../guide/types';
 import type { Language, PageRoute } from '../../types/civic';
@@ -50,6 +52,8 @@ interface UiMessage {
   inScope?: boolean;
   isWelcome?: boolean;
   isError?: boolean;
+  errorCode?: GuideErrorCode;
+  retryAfterSeconds?: number;
   retryQuestion?: string;
 }
 
@@ -86,6 +90,8 @@ export function HamroButwalGuide({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const latestLangRef = useRef<Language>(lang);
+  latestLangRef.current = lang;
 
   // Keep welcome text aligned when the user toggles EN / NE and no conversation has started
   useEffect(() => {
@@ -135,9 +141,9 @@ export function HamroButwalGuide({
     abortRef.current?.abort();
     setLoading(false);
     setInputValue('');
-    setMessages([createWelcomeMessage(lang)]);
+    setMessages([createWelcomeMessage(latestLangRef.current)]);
     window.setTimeout(() => inputRef.current?.focus(), 20);
-  }, [lang]);
+  }, []);
 
   const handleEscape = useCallback(
     (e: KeyboardEvent<HTMLElement>) => {
@@ -204,10 +210,12 @@ export function HamroButwalGuide({
         controller.abort();
       }, 22_000);
 
+      const requestLang = latestLangRef.current;
+
       const payload: GuideApiRequest = {
         message: question,
         history: priorHistory,
-        lang,
+        lang: requestLang,
         currentRoute,
         hasAccountSession: isSignedIn,
       };
@@ -233,20 +241,24 @@ export function HamroButwalGuide({
           : null;
 
         if (!res.ok) {
-          let errMessage: string;
-          if (data && 'error' in data && typeof data.error === 'string' && data.error.trim()) {
-            errMessage = data.error;
+          let errorCode: GuideErrorCode;
+          const retryAfterSeconds =
+            data && 'retryAfterSeconds' in data && typeof data.retryAfterSeconds === 'number'
+              ? data.retryAfterSeconds
+              : undefined;
+
+          if (data && 'code' in data && typeof data.code === 'string' && data.code.trim()) {
+            errorCode = data.code;
           } else if (res.status === 404 || res.status === 405 || !isJson) {
-            errMessage =
-              res.status === 504 ? strings.timeoutError : strings.endpointUnavailable;
+            errorCode = res.status === 504 ? 'timeout' : 'endpoint_unavailable';
           } else if (res.status === 429) {
-            errMessage = strings.rateLimitedPrefix;
+            errorCode = 'rate_limited';
           } else if (res.status === 504) {
-            errMessage = strings.timeoutError;
+            errorCode = 'timeout';
           } else if (res.status >= 500) {
-            errMessage = strings.serverError;
+            errorCode = 'upstream_error';
           } else {
-            errMessage = strings.invalidResponseError;
+            errorCode = 'invalid_response';
           }
 
           setMessages((prev) => [
@@ -254,8 +266,10 @@ export function HamroButwalGuide({
             {
               id: `e-${Date.now()}`,
               role: 'assistant',
-              text: errMessage,
+              text: getLocalizedErrorMessage(errorCode, latestLangRef.current, retryAfterSeconds),
               isError: true,
+              errorCode,
+              retryAfterSeconds,
               retryQuestion: question,
             },
           ]);
@@ -268,8 +282,9 @@ export function HamroButwalGuide({
             {
               id: `e-${Date.now()}`,
               role: 'assistant',
-              text: strings.endpointUnavailable,
+              text: getLocalizedErrorMessage('endpoint_unavailable', latestLangRef.current),
               isError: true,
+              errorCode: 'endpoint_unavailable',
               retryQuestion: question,
             },
           ]);
@@ -282,8 +297,9 @@ export function HamroButwalGuide({
             {
               id: `e-${Date.now()}`,
               role: 'assistant',
-              text: strings.invalidResponseError,
+              text: getLocalizedErrorMessage('invalid_response', latestLangRef.current),
               isError: true,
+              errorCode: 'invalid_response',
               retryQuestion: question,
             },
           ]);
@@ -311,8 +327,9 @@ export function HamroButwalGuide({
               {
                 id: `e-${Date.now()}`,
                 role: 'assistant',
-                text: strings.timeoutError,
+                text: getLocalizedErrorMessage('timeout', latestLangRef.current),
                 isError: true,
+                errorCode: 'timeout',
                 retryQuestion: question,
               },
             ]);
@@ -324,8 +341,9 @@ export function HamroButwalGuide({
           {
             id: `e-${Date.now()}`,
             role: 'assistant',
-            text: strings.networkError,
+            text: getLocalizedErrorMessage('network_error', latestLangRef.current),
             isError: true,
+            errorCode: 'network_error',
             retryQuestion: question,
           },
         ]);
@@ -334,19 +352,7 @@ export function HamroButwalGuide({
         setLoading(false);
       }
     },
-    [
-      currentRoute,
-      isSignedIn,
-      lang,
-      loading,
-      messages,
-      strings.endpointUnavailable,
-      strings.invalidResponseError,
-      strings.networkError,
-      strings.rateLimitedPrefix,
-      strings.serverError,
-      strings.timeoutError,
-    ]
+    [currentRoute, isSignedIn, loading, messages]
   );
 
   const handleSubmit = (e: FormEvent) => {
@@ -465,7 +471,11 @@ export function HamroButwalGuide({
                           className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
-                        <p className="leading-relaxed break-words">{msg.text}</p>
+                        <p className="leading-relaxed break-words">
+                          {msg.errorCode
+                            ? getLocalizedErrorMessage(msg.errorCode, lang, msg.retryAfterSeconds)
+                            : msg.text}
+                        </p>
                       </div>
                       {msg.retryQuestion && (
                         <button

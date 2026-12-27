@@ -5,8 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
 import { generateGuideAnswer } from './server/geminiGuide';
+import { getLocalizedErrorMessage, parseStoredLanguage } from './src/guide/language';
 import { createRateLimiter, validateGuideRequest } from './src/guide/security';
 import type { GuideApiErrorResponse } from './src/guide/types';
+import type { Language } from './src/types/civic';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isProduction = process.env.NODE_ENV === 'production';
@@ -68,12 +70,17 @@ async function createApp() {
   // Hamro Butwal Guide API endpoint (uses ONLY server-side process.env.GEMINI_API_KEY)
   app.post('/api/guide', async (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store');
+    const reqLang: Language =
+      req.body && typeof req.body === 'object' && 'lang' in req.body
+        ? parseStoredLanguage(String((req.body as { lang?: unknown }).lang ?? ''))
+        : 'en';
+
     const rate = ipLimiter.check(getClientKey(req));
     if (!rate.allowed) {
       res.setHeader('Retry-After', String(rate.retryAfterSeconds));
       const body: GuideApiErrorResponse = {
         code: 'rate_limited',
-        error: `Too many questions sent in a short time. Please wait ${rate.retryAfterSeconds} seconds and try again.`,
+        error: getLocalizedErrorMessage('rate_limited', reqLang, rate.retryAfterSeconds),
         retryAfterSeconds: rate.retryAfterSeconds,
       };
       res.status(429).json(body);
@@ -84,7 +91,10 @@ async function createApp() {
     if (!validated.ok) {
       const body: GuideApiErrorResponse = {
         code: validated.code,
-        error: validated.message,
+        error:
+          reqLang === 'ne'
+            ? getLocalizedErrorMessage(validated.code, 'ne')
+            : validated.message,
       };
       res.status(validated.code === 'payload_too_large' ? 413 : 400).json(body);
       return;
@@ -113,7 +123,7 @@ async function createApp() {
       );
       const body: GuideApiErrorResponse = {
         code: 'upstream_error',
-        error: 'Something went wrong while preparing your answer. Please try again in a moment.',
+        error: getLocalizedErrorMessage('upstream_error', validated.value.lang),
       };
       res.status(500).json(body);
     }

@@ -1,4 +1,5 @@
 import type { Language, PageRoute } from '../types/civic';
+import { getLocalizedErrorMessage } from './language';
 import type {
   GuideApiRequest,
   GuideChatTurn,
@@ -223,7 +224,10 @@ export function createRateLimiter(options: {
  * Maps upstream Gemini SDK / API errors into safe HTTP status codes and plain-language messages.
  * Never leaks raw API keys, headers, stack traces, or internal prompts.
  */
-export function mapUpstreamGuideError(err: unknown): {
+export function mapUpstreamGuideError(
+  err: unknown,
+  lang: Language = 'en'
+): {
   status: number;
   code: GuideErrorCode;
   message: string;
@@ -252,8 +256,7 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 504,
       code: 'timeout',
-      message:
-        'The guide service took too long to respond. Please try a shorter question or try again in a moment.',
+      message: getLocalizedErrorMessage('timeout', lang),
     };
   }
 
@@ -269,8 +272,7 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 502,
       code: 'model_unavailable',
-      message:
-        'The configured AI model is currently unavailable for this guide service. Please ask the site administrator to review the model configuration.',
+      message: getLocalizedErrorMessage('model_unavailable', lang),
     };
   }
 
@@ -284,8 +286,7 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 503,
       code: 'upstream_auth',
-      message:
-        'The guide service is temporarily unavailable because the server AI credentials could not be authorized. Please ask the site administrator to verify GEMINI_API_KEY.',
+      message: getLocalizedErrorMessage('upstream_auth', lang),
     };
   }
 
@@ -298,8 +299,7 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 429,
       code: 'upstream_quota',
-      message:
-        'The guide assistant has temporarily reached its usage limit. Please wait a moment and try again.',
+      message: getLocalizedErrorMessage('upstream_quota', lang),
     };
   }
 
@@ -312,8 +312,7 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 503,
       code: 'upstream_error',
-      message:
-        'The guide assistant is temporarily busy due to high demand. Please try again in a few moments.',
+      message: getLocalizedErrorMessage('upstream_error', lang),
     };
   }
 
@@ -326,7 +325,7 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 503,
       code: 'network_error',
-      message: 'Could not reach the upstream AI service right now. Please try again shortly.',
+      message: getLocalizedErrorMessage('network_error', lang),
     };
   }
 
@@ -334,14 +333,13 @@ export function mapUpstreamGuideError(err: unknown): {
     return {
       status: 502,
       code: 'model_unavailable',
-      message:
-        'The guide request could not be accepted by the configured AI model. Please ask the site administrator to check the server logs.',
+      message: getLocalizedErrorMessage('model_unavailable', lang),
     };
   }
 
   return {
     status: 502,
     code: 'upstream_error',
-    message: 'Something went wrong while preparing your answer. Please try again in a moment.',
+    message: getLocalizedErrorMessage('upstream_error', lang),
   };
 }

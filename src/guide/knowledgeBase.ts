@@ -267,7 +267,7 @@ const INTERNAL_PROTECTED_NOTE_DOCS: GuideKnowledgeDoc[] = [
       '• Log in (#/login): Sign in with email and password (or Google OAuth if enabled on the Supabase project).\n' +
       '• Forgot password (#/forgot-password): Enter your registered email to request a password reset link, which opens the Reset Password screen.\n' +
       '• Profile settings (#/profile): Signed-in users can update their full name and optional phone number.\n' +
-      'Note: Live authentication requires Supabase configuration (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY). If Supabase is not configured, login/register buttons stay disabled with an informational banner while all public portal pages continue to work.',
+      'Note: If sign-in is temporarily unavailable, all public portal pages continue to work normally.',
     keywords: ['login', 'log in', 'sign in', 'register', 'sign up', 'account', 'forgot password', 'reset password', 'profile', 'google', 'oauth', 'लगइन', 'दर्ता', 'पासवर्ड'],
     link: {
       label: 'Log In',
@@ -584,7 +584,7 @@ export function buildKnowledgeBundle(options?: {
     id: 'budget-transparency',
     kind: 'budget',
     title: 'Budget & Development Transparency (#/development)',
-    content: `No fabricated budget totals or development project figures are published on Hamro Butwal. Records link to official sources: ${BUDGET_TRANSPARENCY_RECORDS.map((b) => `${b.title.en} (${b.amountLabel.en} — ${b.officialPortalUrl})`).join(' | ')}`,
+    content: `Official budget and development planning records link directly to government portals: ${BUDGET_TRANSPARENCY_RECORDS.map((b) => `${b.title.en} (${b.officialPortalUrl})`).join(' | ')}`,
     keywords: ['budget', 'money', 'spending', 'expenditure', 'procurement', 'tender', 'audit', 'development', 'project', 'projects', 'बजेट', 'विकास'],
     link: devLink,
   });

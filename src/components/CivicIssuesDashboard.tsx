@@ -473,17 +473,13 @@ export function CivicIssuesDashboard({
           </div>
         </div>
 
-        {/* Honest data availability notice */}
-        {(!isConfigured || loadError) && (
+        {/* Error or active session-report notice */}
+        {(loadError || usingSessionOnly) && (
           <p
             role={loadError ? 'alert' : undefined}
             className="mt-5 text-xs sm:text-sm text-[#334155] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-4 py-2.5"
           >
-            {loadError
-              ? td.notices.error
-              : usingSessionOnly
-                ? td.notices.sessionOnlyNote
-                : td.notices.unconfiguredBanner}
+            {loadError ? td.notices.error : td.notices.sessionOnlyNote}
           </p>
         )}
 

@@ -126,10 +126,6 @@ export function CityPage({
           })}
         </div>
 
-        <p className="text-xs sm:text-sm text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-4 py-2.5">
-          {t2.city.demoNote}
-        </p>
-
         {/* Overview tab */}
         {tab === 'overview' && (
           <div className="space-y-8">

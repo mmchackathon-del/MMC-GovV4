@@ -26,7 +26,7 @@ export function AboutPage({ lang, t2, onNavigate }: AboutPageProps) {
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-        <p className="text-xs sm:text-sm font-semibold text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-3">
+        <p className="text-xs sm:text-sm font-medium text-[#334155] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-4 py-3">
           {t2.about.independentBadge}
         </p>
 

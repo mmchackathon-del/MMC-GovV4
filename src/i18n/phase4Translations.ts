@@ -475,7 +475,7 @@ export const PHASE4_TRANSLATIONS: Record<Language, Phase4Translations> = {
           'New Officer accounts cannot be created with passwords from the frontend because service_role keys are never exposed to the browser. Invite new users via Supabase Auth Dashboard, then assign Officer access in the Officers tab.',
         disclaimerCardTitle: 'Independent Platform Notice',
         disclaimerBody:
-          'Hamro Butwal is an independent civic platform prototype and does not transmit complaints directly to Butwal Sub-Metropolitan City unless an authorized municipal integration is configured.',
+          'Hamro Butwal is an independent civic platform and does not transmit complaints directly to Butwal Sub-Metropolitan City unless an authorized municipal integration is established.',
       },
     },
     officer: {
@@ -536,7 +536,7 @@ export const PHASE4_TRANSLATIONS: Record<Language, Phase4Translations> = {
       returned: 'Returned for work',
     },
     errors: {
-      unconfigured: 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable management tools.',
+      unconfigured: 'Management tools are currently unavailable.',
       unauthorized: 'You do not have permission for this action.',
       validation: 'Please check the entered details and try again.',
       not_found: 'The requested record could not be found.',
@@ -825,7 +825,7 @@ export const PHASE4_TRANSLATIONS: Record<Language, Phase4Translations> = {
       returned: 'पुनः कार्यका लागि फिर्ता',
     },
     errors: {
-      unconfigured: 'Supabase सेटअप गरिएको छैन। VITE_SUPABASE_URL र VITE_SUPABASE_ANON_KEY थप्नुहोस्।',
+      unconfigured: 'व्यवस्थापन सुविधा हाल उपलब्ध छैन।',
       unauthorized: 'तपाईंलाई यो कार्य गर्ने अनुमति छैन।',
       validation: 'कृपया विवरण जाँच गरेर पुनः प्रयास गर्नुहोस्।',
       not_found: 'मागिएको अभिलेख फेला परेन।',

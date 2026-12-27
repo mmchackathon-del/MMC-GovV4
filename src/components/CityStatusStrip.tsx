@@ -135,7 +135,6 @@ export function CityStatusStrip({
               >
                 <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#DCE2EA] shrink-0">
                   <p className="text-sm font-bold text-[#0F1E33]">{t2.notificationsTitle}</p>
-                  <p className="text-[11px] text-[#526071] mt-0.5">{t2.notificationsDemoNote}</p>
                 </div>
                 <div className="divide-y divide-[#EEF2F6] max-h-72 overflow-y-auto flex-1">
                   {recentUpdates.slice(0, 4).map((upd) => (

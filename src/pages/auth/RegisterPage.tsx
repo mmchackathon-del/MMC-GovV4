@@ -102,12 +102,12 @@ export function RegisterPage({ t3, onNavigate }: RegisterPageProps) {
         {!isConfigured && (
           <div
             role="status"
-            className="mt-5 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs text-[#78350F] flex items-start gap-2.5"
+            className="mt-5 rounded-lg border border-[#DCE2EA] bg-[#F8FAFC] p-3.5 text-xs text-[#334155] flex items-start gap-2.5"
           >
-            <Database className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" aria-hidden="true" />
+            <Database className="w-4 h-4 shrink-0 mt-0.5 text-[#526071]" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="font-semibold">{t3.unconfiguredBanner.title}</p>
-              <p className="leading-relaxed">{t3.unconfiguredBanner.envHint}</p>
+              <p className="font-semibold text-[#0F1E33]">{t3.unconfiguredBanner.title}</p>
+              <p className="leading-relaxed text-[#526071]">{t3.unconfiguredBanner.envHint}</p>
             </div>
           </div>
         )}

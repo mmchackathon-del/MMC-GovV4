@@ -405,7 +405,7 @@ export function AdminServicesTab({
       <div>
         <h2 className="text-lg font-bold text-[#0F1E33]">{tDir.admin.heading}</h2>
         <p className="text-sm text-[#526071]">{tDir.admin.subtitle}</p>
-        <p className="mt-2 text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
+        <p className="mt-2 text-xs text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-3 py-2">
           {isSupabaseConfigured ? tDir.admin.disclaimer : tDir.admin.unconfiguredNotice}
         </p>
       </div>

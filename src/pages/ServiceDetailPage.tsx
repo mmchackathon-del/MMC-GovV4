@@ -5,7 +5,6 @@ import {
   Clock,
   ExternalLink,
   FileText,
-  Info,
   MapPin,
   Phone,
   Wallet,
@@ -174,11 +173,6 @@ export function ServiceDetailPage({
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
         <div className="lg:col-span-2 space-y-6 min-w-0">
-          <p className="text-xs sm:text-sm text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-3 flex items-start gap-2.5">
-            <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" aria-hidden="true" />
-            <span>{tDir.service.guidanceDisclaimer}</span>
-          </p>
-
           {/* Required Documents */}
           <section className="bg-white border border-[#DCE2EA] rounded-xl p-5 sm:p-6 space-y-3">
             <h2 className="text-lg font-bold text-[#0F1E33] flex items-center gap-2">

@@ -171,7 +171,7 @@ export function AdminOfficersTab({
           <h3 className="text-base font-bold text-[#0F1E33]">{t4.admin.officers.promoteHeading}</h3>
         </div>
         <p className="text-xs text-[#526071] leading-relaxed">{t4.admin.officers.promoteNote}</p>
-        <p className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
+        <p className="text-xs text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-3 py-2">
           {t4.admin.officers.inviteGuideNote}
         </p>
 

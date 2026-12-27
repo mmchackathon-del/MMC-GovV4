@@ -141,9 +141,7 @@ export function NewsPage({
                 <span className="font-semibold text-[#526071]">
                   {featured.isOfficialMunicipalNotice
                     ? t2.news.officialLabel
-                    : featured.isDemonstration
-                      ? t2.news.demoLabel
-                      : t2.news.independentLabel}
+                    : t2.news.independentLabel}
                 </span>
               </div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F1E33] leading-snug">
@@ -201,9 +199,7 @@ export function NewsPage({
                         <span>
                           {art.isOfficialMunicipalNotice
                             ? t2.news.officialLabel
-                            : art.isDemonstration
-                              ? t2.news.demoLabel
-                              : t2.news.independentLabel}
+                            : t2.news.independentLabel}
                         </span>
                         <span>·</span>
                         <span>{art.displayDate[lang]}</span>
@@ -254,11 +250,6 @@ export function NewsPage({
               {activeArticle.publisher[lang]} · {activeArticle.displayDate[lang]} ·{' '}
               {activeArticle.isOfficialMunicipalNotice ? t2.news.officialLabel : t2.news.independentLabel}
             </p>
-            {activeArticle.isDemonstration && (
-              <p className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3.5 py-2">
-                {t2.news.demoLabel} — {t2.news.independentLabel}
-              </p>
-            )}
             <div className="space-y-3 text-sm text-[#334155] leading-relaxed">
               {activeArticle.body.map((para, idx) => (
                 <p key={idx}>{para[lang]}</p>

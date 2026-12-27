@@ -89,9 +89,7 @@ export function AdminDepartmentsTab({
       <div>
         <h2 className="text-lg font-bold text-[#0F1E33]">{t4.admin.departments.heading}</h2>
         <p className="text-sm text-[#526071]">{t4.admin.departments.subtitle}</p>
-        <p className="mt-2 text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
-          {t4.admin.departments.disclaimer}
-        </p>
+        <p className="mt-1 text-xs text-[#64748B]">{t4.admin.departments.disclaimer}</p>
       </div>
 
       {feedback && (

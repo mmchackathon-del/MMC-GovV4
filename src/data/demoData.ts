@@ -20,7 +20,7 @@ export const DEMO_CITY_ALERTS: CityAlert[] = [
     id: 'alert-siddhababa',
     type: 'highway',
     title: { en: 'Siddhababa Highway', ne: 'सिद्धबाबा राजमार्ग' },
-    statusText: { en: 'No live feed — call Traffic 103', ne: 'प्रत्यक्ष फिड छैन — ट्राफिक १०३' },
+    statusText: { en: 'Check Traffic 103', ne: 'ट्राफिक १०३ मा बुझ्नुहोस्' },
     tone: 'info',
   },
   {

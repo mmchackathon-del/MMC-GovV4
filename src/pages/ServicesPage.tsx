@@ -62,7 +62,6 @@ export function ServicesPage({
   tDir,
   providers,
   services,
-  directorySource,
   onNavigate,
   onOpenProvider,
   onOpenService,
@@ -154,14 +153,9 @@ export function ServicesPage({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-3">
-          <p className="leading-relaxed">{t2.services.noOnlineAppNote}</p>
-          <span className="text-xs font-medium text-[#92400E] shrink-0 whitespace-nowrap">
-            {directorySource === 'supabase'
-              ? tDir.directory.supabaseSyncedNote
-              : tDir.directory.localReferenceNote}
-          </span>
-        </div>
+        <p className="text-xs sm:text-sm text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-4 py-2.5 leading-relaxed">
+          {t2.services.noOnlineAppNote}
+        </p>
 
         {/* Search & Count */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

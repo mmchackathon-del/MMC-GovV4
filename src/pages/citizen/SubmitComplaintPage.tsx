@@ -291,7 +291,7 @@ export function SubmitComplaintPage({
             </div>
           )}
 
-          <p className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-2.5">
+          <p className="text-xs text-[#64748B]">
             {t3.complaintForm.disclaimer}
           </p>
 
@@ -345,7 +345,7 @@ export function SubmitComplaintPage({
           {t3.complaintForm.pageSubtitle}
         </p>
 
-        <p className="mt-4 text-xs sm:text-sm text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-3 leading-relaxed">
+        <p className="mt-3 text-xs text-[#64748B] leading-relaxed">
           {t3.complaintForm.disclaimer}
         </p>
 

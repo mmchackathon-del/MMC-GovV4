@@ -121,10 +121,6 @@ export function ServiceDrawerModal({
       maxWidthClass="max-w-lg"
     >
       <div className="space-y-5">
-        <p className="text-xs font-medium text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3.5 py-2.5 leading-relaxed">
-          {t.serviceDrawer.demoNotice}
-        </p>
-
         {drawerType === 'siddhababa' &&
           renderGuidanceSection(
             t.serviceDrawer.siddhababa.intro,
@@ -162,9 +158,6 @@ export function ServiceDrawerModal({
           <div className="space-y-5">
             <p className="text-sm text-[#334155] leading-relaxed">
               {t.serviceDrawer.transit.intro}
-            </p>
-            <p className="text-xs text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-3.5 py-2.5">
-              {t.serviceDrawer.transit.note}
             </p>
             <ul className="space-y-2 text-sm text-[#334155]">
               {t.serviceDrawer.transit.guidancePoints.map((point) => (
@@ -223,9 +216,6 @@ export function ServiceDrawerModal({
                 </a>
               ))}
             </div>
-            <p className="text-xs text-[#526071] leading-relaxed">
-              {t.serviceDrawer.health_emergency.note}
-            </p>
           </div>
         )}
 
@@ -265,10 +255,6 @@ export function ServiceDrawerModal({
                 </div>
               ))}
             </div>
-
-            <p className="text-xs text-[#526071] leading-relaxed">
-              {t.serviceDrawer.ward_services.note}
-            </p>
           </div>
         )}
 

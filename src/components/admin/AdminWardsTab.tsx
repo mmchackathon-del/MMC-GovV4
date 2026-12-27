@@ -17,9 +17,6 @@ export function AdminWardsTab({ t4, metrics, officers, onFilterWard }: AdminWard
       <div>
         <h2 className="text-lg font-bold text-[#0F1E33]">{t4.admin.wards.heading}</h2>
         <p className="text-sm text-[#526071]">{t4.admin.wards.subtitle}</p>
-        <p className="mt-2 text-xs text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-3 py-2">
-          {t4.admin.wards.disclaimer}
-        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

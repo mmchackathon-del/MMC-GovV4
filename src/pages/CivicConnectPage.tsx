@@ -102,10 +102,6 @@ export function CivicConnectPage({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-        <p className="text-xs sm:text-sm text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-3">
-          {t2.civicConnect.demoBanner}
-        </p>
-
         {/* Filters */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative">
@@ -233,8 +229,8 @@ export function CivicConnectPage({
           {filteredIssues.length === 0 ? (
             <p className="p-8 text-center text-sm text-[#526071] bg-white border border-dashed border-[#CBD5E1] rounded-xl">
               {lang === 'en'
-                ? 'No public complaints are currently loaded. Live citizen complaints appear here once Supabase database credentials are configured.'
-                : 'हाल कुनै सार्वजनिक गुनासो लोड गरिएको छैन। Supabase डेटाबेस जोडिएपछि प्रत्यक्ष नागरिक गुनासोहरू यहाँ देखिनेछन्।'}
+                ? 'No public complaints to display yet.'
+                : 'अहिले देखाउनका लागि सार्वजनिक गुनासो छैन।'}
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -259,14 +255,6 @@ export function CivicConnectPage({
               ))}
             </div>
           )}
-        </section>
-
-        {/* Public Consultation Placeholder */}
-        <section className="rounded-xl border border-[#DCE2EA] bg-white p-6">
-          <h2 className="text-lg font-bold text-[#0F1E33]">{t2.civicConnect.consultationHeading}</h2>
-          <p className="mt-2 text-sm text-[#526071] leading-relaxed max-w-3xl">
-            {t2.civicConnect.consultationBody}
-          </p>
         </section>
       </div>
     </div>

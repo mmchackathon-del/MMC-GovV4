@@ -216,11 +216,6 @@ export function ExplorePage({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#526071] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-4 py-2.5">
-          <span>{t2.explore.approxBanner}</span>
-          <span className="shrink-0 font-medium">{t2.explore.boundaryDisclaimer}</span>
-        </div>
-
         {/* Controls Bar */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">

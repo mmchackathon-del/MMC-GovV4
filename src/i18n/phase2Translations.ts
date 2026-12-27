@@ -375,7 +375,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
       categoryFilterLabel: 'Issue Category',
       layers: {
         issues: 'Civic Issues',
-        ward_offices: 'Ward Offices (Ref.)',
+        ward_offices: 'Ward Offices',
         municipal_offices: 'Municipal Office',
         hospitals: 'Health / Hospitals',
         schools: 'Schools',
@@ -383,7 +383,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
         projects: 'Development Projects',
         parks: 'Parks & Green Spaces',
         emergency: 'Emergency Hotlines',
-        waste_sites: 'Waste Sites (Pending)',
+        waste_sites: 'Waste Sites',
       },
       approxBanner: 'Orientation markers are approximate — official municipal GIS building coordinates are pending import.',
       boundaryDisclaimer: 'Official ward boundary polygons are omitted until authoritative municipal GIS data is provided.',
@@ -448,7 +448,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
     },
     development: {
       title: 'Development & Transparency',
-      subtitle: 'Official municipal and provincial planning links — zero fabricated budgets or demo projects.',
+      subtitle: 'Official municipal and provincial planning links.',
       demoBanner: 'Verified Disclosure Policy: No municipal budgets, contractor names, project timelines, or expenditure totals are invented. Verified projects will appear once imported from official disclosures.',
       filterWard: 'Ward',
       filterCategory: 'Category',
@@ -475,7 +475,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
       },
       viewDetails: 'View Project Details',
       transparencyTitle: 'Municipal Budget & Audit Disclosures',
-      transparencySubtitle: 'Dedicated disclosure slots ready for official Red Book allocations, ward budgets, procurement, and audits.',
+      transparencySubtitle: 'Direct links to official municipal budgets, ward allocations, procurement, and audit publications.',
       empty: 'No verified development projects have been imported yet. Check official notices at butwalmun.gov.np and ppc.lumbini.gov.np.',
       fields: {
         department: 'Responsible Department',
@@ -515,7 +515,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
       ],
       privacyTitle: 'Privacy & Data Notice',
       privacyBody:
-        'Local session entries and bookmarks remain inside your browser until Supabase database credentials are configured. Authenticated citizen complaints use row-level security.',
+        'Saved bookmarks and local previews stay inside your browser. Authenticated citizen complaints are stored with account-level access protection.',
       termsTitle: 'Terms of Use',
       termsBody:
         'Hamro Butwal provides independent civic guidance and reference links. For legally binding notices, permits, tax deadlines, or emergencies, always rely on authorized government agencies.',
@@ -671,7 +671,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
       categoryFilterLabel: 'समस्या श्रेणी',
       layers: {
         issues: 'नागरिक समस्या',
-        ward_offices: 'वडा कार्यालय (सन्दर्भ)',
+        ward_offices: 'वडा कार्यालय',
         municipal_offices: 'नगर कार्यालय',
         hospitals: 'स्वास्थ्य / अस्पताल',
         schools: 'विद्यालयहरू',
@@ -679,7 +679,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
         projects: 'विकास परियोजना',
         parks: 'पार्क र हरित क्षेत्र',
         emergency: 'आपतकालीन सेवा',
-        waste_sites: 'फोहोर स्थल (प्रतीक्षित)',
+        waste_sites: 'फोहोर स्थल',
       },
       approxBanner: 'नक्साका स्थानहरू सामान्य सन्दर्भ चिन्ह हुन् — आधिकारिक GIS निर्देशांक प्रमाणीकरण प्रतीक्षित छ।',
       boundaryDisclaimer: 'आधिकारिक GIS सिमाना उपलब्ध नभएसम्म काल्पनिक वडा बहुभुज बनाइएको छैन।',
@@ -744,7 +744,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
     },
     development: {
       title: 'विकास र पारदर्शिता',
-      subtitle: 'आधिकारिक नगर र प्रदेश योजना लिङ्कहरू — कुनै काल्पनिक बजेट वा नमुना परियोजना छैन।',
+      subtitle: 'आधिकारिक नगर र प्रदेश योजना लिङ्कहरू।',
       demoBanner: 'प्रमाणित नीति: कुनै काल्पनिक नगर बजेट, ठेकेदार, समयसीमा वा खर्च रकम राखिएको छैन। प्रमाणित विवरण आधिकारिक स्रोतबाट आयात भएपछि देखिनेछ।',
       filterWard: 'वडा',
       filterCategory: 'श्रेणी',
@@ -771,7 +771,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
       },
       viewDetails: 'परियोजना विवरण हेर्नुहोस्',
       transparencyTitle: 'बजेट र लेखापरीक्षण विवरण',
-      transparencySubtitle: 'वार्षिक बजेट, वडा विनियोजन, सार्वजनिक खरिद र लेखापरीक्षण प्रतिवेदन राखिने स्थान।',
+      transparencySubtitle: 'आधिकारिक नगर बजेट, वडा विनियोजन, सार्वजनिक खरिद र लेखापरीक्षण पोर्टलका लिङ्कहरू।',
       empty: 'हाल कुनै प्रमाणित विकास परियोजना आयात गरिएको छैन। आधिकारिक सूचनाका लागि butwalmun.gov.np र ppc.lumbini.gov.np हेर्नुहोस्।',
       fields: {
         department: 'जिम्मेवार शाखा',
@@ -811,7 +811,7 @@ export const PHASE2_TRANSLATIONS: Record<Language, Phase2Translations> = {
       ],
       privacyTitle: 'गोपनीयता र डेटा सूचना',
       privacyBody:
-        'Supabase डेटाबेस जडान नहुँदासम्म स्थानीय सत्र विवरण र बुकमार्क ब्राउजरभित्रै सीमित रहन्छन्। प्रमाणित गुनासो प्रणालीमा row-level security लागू हुन्छ।',
+        'बुकमार्क र स्थानीय पूर्वावलोकन ब्राउजरभित्रै सीमित रहन्छन्। खाताबाट पठाइएका नागरिक गुनासोहरू सुरक्षित पहुँच नियन्त्रणसहित राखिन्छन्।',
       termsTitle: 'प्रयोगका शर्तहरू',
       termsBody:
         'हाम्रो बुटवलले स्वतन्त्र नागरिक मार्गदर्शन र आधिकारिक पोर्टल लिङ्क प्रदान गर्दछ। आधिकारिक सूचना, कर, अनुमति र आपतकालीन सेवाका लागि सरकारी निकायमा सम्पर्क गर्नुहोस्।',

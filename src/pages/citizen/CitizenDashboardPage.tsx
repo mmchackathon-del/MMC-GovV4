@@ -119,7 +119,7 @@ export function CitizenDashboardPage({
         </div>
       </div>
 
-      <p className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3.5 py-2.5 leading-relaxed">
+      <p className="text-xs text-[#64748B] leading-relaxed">
         {t3.dashboard.municipalDisclaimer}
       </p>
 

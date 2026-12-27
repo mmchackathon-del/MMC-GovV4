@@ -57,12 +57,6 @@ export function UpdateDetailModal({
           <StatusBadge status={update.status} label={statusLabel} />
         </div>
 
-        {update.isDemonstration && (
-          <p className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3.5 py-2.5 leading-relaxed">
-            {t2.demoWarning}
-          </p>
-        )}
-
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg p-4">
           <div>
             <dt className="text-[#526071]">{t2.issuerLabel}</dt>

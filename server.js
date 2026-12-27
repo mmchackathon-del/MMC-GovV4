@@ -711,10 +711,10 @@ var BUDGET_TRANSPARENCY_RECORDS = [
     title: { en: "Annual Municipal Budget", ne: "\u0935\u093E\u0930\u094D\u0937\u093F\u0915 \u0928\u0917\u0930 \u092C\u091C\u0947\u091F" },
     fiscalPeriod: { en: "Official fiscal year documents", ne: "\u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u0906\u0930\u094D\u0925\u093F\u0915 \u0935\u0930\u094D\u0937\u0915\u093E \u0926\u0938\u094D\u0924\u093E\u0935\u0947\u091C" },
     summary: {
-      en: "No fabricated budget totals are displayed here. Consult verified annual budget documents directly from Butwal Sub-Metropolitan City.",
-      ne: "\u092F\u0939\u093E\u0901 \u0915\u0941\u0928\u0948 \u0915\u093E\u0932\u094D\u092A\u0928\u093F\u0915 \u092C\u091C\u0947\u091F \u0930\u0915\u092E \u0930\u093E\u0916\u093F\u090F\u0915\u094B \u091B\u0948\u0928\u0964 \u092A\u094D\u0930\u092E\u093E\u0923\u093F\u0924 \u0935\u093E\u0930\u094D\u0937\u093F\u0915 \u092C\u091C\u0947\u091F butwalmun.gov.np \u092C\u093E\u091F \u0939\u0947\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964"
+      en: "Consult annual budget documents directly from Butwal Sub-Metropolitan City.",
+      ne: "\u0935\u093E\u0930\u094D\u0937\u093F\u0915 \u092C\u091C\u0947\u091F \u0926\u0938\u094D\u0924\u093E\u0935\u0947\u091C \u092C\u0941\u091F\u0935\u0932 \u0909\u092A\u092E\u0939\u093E\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E\u0915\u094B \u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u092A\u094B\u0930\u094D\u091F\u0932\u092C\u093E\u091F \u0939\u0947\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964"
     },
-    amountLabel: { en: "Pending official import", ne: "\u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u0921\u0947\u091F\u093E \u092A\u094D\u0930\u0924\u0940\u0915\u094D\u0937\u093F\u0924" },
+    amountLabel: { en: "View official portal", ne: "\u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u092A\u094B\u0930\u094D\u091F\u0932 \u0939\u0947\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D" },
     verificationStatus: "pending_official_source",
     officialPortalUrl: OFFICIAL_BUTWAL_PORTAL_URL
   },
@@ -724,10 +724,10 @@ var BUDGET_TRANSPARENCY_RECORDS = [
     title: { en: "Ward-Level Allocations (1\u201319)", ne: "\u0935\u0921\u093E\u0938\u094D\u0924\u0930\u0940\u092F \u0935\u093F\u0928\u093F\u092F\u094B\u091C\u0928 (\u0967\u2013\u0967\u096F)" },
     fiscalPeriod: { en: "By ward number", ne: "\u0935\u0921\u093E \u0928\u092E\u094D\u092C\u0930 \u0905\u0928\u0941\u0938\u093E\u0930" },
     summary: {
-      en: "Reserved for verified per-ward allocation disclosures once machine-readable municipal data is published and imported.",
-      ne: "\u092A\u094D\u0930\u092E\u093E\u0923\u093F\u0924 \u0935\u0921\u093E\u0917\u0924 \u092C\u091C\u0947\u091F \u0935\u093F\u0935\u0930\u0923 \u0909\u092A\u0932\u092C\u094D\u0927 \u092D\u090F\u092A\u091B\u093F \u0926\u0947\u0916\u093E\u0907\u0928\u0947 \u0938\u094D\u0925\u093E\u0928\u0964"
+      en: "Ward-level allocation notices are published directly on the municipal portal.",
+      ne: "\u0935\u0921\u093E\u0938\u094D\u0924\u0930\u0940\u092F \u092C\u091C\u0947\u091F \u0935\u093F\u0928\u093F\u092F\u094B\u091C\u0928 \u0935\u093F\u0935\u0930\u0923 \u0928\u0917\u0930\u0915\u094B \u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u092A\u094B\u0930\u094D\u091F\u0932\u092E\u093E \u092A\u094D\u0930\u0915\u093E\u0936\u093F\u0924 \u0939\u0941\u0928\u094D\u091B\u0964"
     },
-    amountLabel: { en: "Pending official import", ne: "\u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u0921\u0947\u091F\u093E \u092A\u094D\u0930\u0924\u0940\u0915\u094D\u0937\u093F\u0924" },
+    amountLabel: { en: "View official portal", ne: "\u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u092A\u094B\u0930\u094D\u091F\u0932 \u0939\u0947\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D" },
     verificationStatus: "pending_official_source",
     officialPortalUrl: OFFICIAL_BUTWAL_PORTAL_URL
   },
@@ -1129,7 +1129,7 @@ var INTERNAL_PROTECTED_NOTE_DOCS = [
     id: "wf-account-auth",
     kind: "workflow",
     title: "Registration, Login, Password Reset & Profile Settings",
-    content: "\u2022 Register (#/register): Enter your full name, email, and a password (at least 8 characters), then confirm your password. New accounts receive the citizen role automatically.\n\u2022 Log in (#/login): Sign in with email and password (or Google OAuth if enabled on the Supabase project).\n\u2022 Forgot password (#/forgot-password): Enter your registered email to request a password reset link, which opens the Reset Password screen.\n\u2022 Profile settings (#/profile): Signed-in users can update their full name and optional phone number.\nNote: Live authentication requires Supabase configuration (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY). If Supabase is not configured, login/register buttons stay disabled with an informational banner while all public portal pages continue to work.",
+    content: "\u2022 Register (#/register): Enter your full name, email, and a password (at least 8 characters), then confirm your password. New accounts receive the citizen role automatically.\n\u2022 Log in (#/login): Sign in with email and password (or Google OAuth if enabled on the Supabase project).\n\u2022 Forgot password (#/forgot-password): Enter your registered email to request a password reset link, which opens the Reset Password screen.\n\u2022 Profile settings (#/profile): Signed-in users can update their full name and optional phone number.\nNote: If sign-in is temporarily unavailable, all public portal pages continue to work normally.",
     keywords: ["login", "log in", "sign in", "register", "sign up", "account", "forgot password", "reset password", "profile", "google", "oauth", "\u0932\u0917\u0907\u0928", "\u0926\u0930\u094D\u0924\u093E", "\u092A\u093E\u0938\u0935\u0930\u094D\u0921"],
     link: {
       label: "Log In",
@@ -1396,7 +1396,7 @@ function buildKnowledgeBundle(options) {
     id: "budget-transparency",
     kind: "budget",
     title: "Budget & Development Transparency (#/development)",
-    content: `No fabricated budget totals or development project figures are published on Hamro Butwal. Records link to official sources: ${BUDGET_TRANSPARENCY_RECORDS.map((b) => `${b.title.en} (${b.amountLabel.en} \u2014 ${b.officialPortalUrl})`).join(" | ")}`,
+    content: `Official budget and development planning records link directly to government portals: ${BUDGET_TRANSPARENCY_RECORDS.map((b) => `${b.title.en} (${b.officialPortalUrl})`).join(" | ")}`,
     keywords: ["budget", "money", "spending", "expenditure", "procurement", "tender", "audit", "development", "project", "projects", "\u092C\u091C\u0947\u091F", "\u0935\u093F\u0915\u093E\u0938"],
     link: devLink
   });

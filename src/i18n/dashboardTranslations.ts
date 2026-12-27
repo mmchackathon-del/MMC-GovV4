@@ -156,9 +156,9 @@ export const DASHBOARD_TRANSLATIONS: Record<Language, DashboardTranslations> = {
       statusBreakdownTitle: 'Status',
       categoryBreakdownTitle: 'Category',
       wardHotspotsTitle: 'Top Wards',
-      noAnalyticsTitle: 'Analytics awaiting database',
+      noAnalyticsTitle: 'No complaint data yet',
       noAnalyticsDesc:
-        'Connect Supabase to view status, category, and ward charts.',
+        'Submit or track a complaint to get started.',
       filterHint: 'Click a bar to filter.',
       publishedReferencesTitle: 'Official References',
       seeAllInFeed: 'View all',
@@ -256,9 +256,9 @@ export const DASHBOARD_TRANSLATIONS: Record<Language, DashboardTranslations> = {
       statusBreakdownTitle: 'अवस्था',
       categoryBreakdownTitle: 'वर्ग',
       wardHotspotsTitle: 'प्रमुख वडाहरू',
-      noAnalyticsTitle: 'विश्लेषण डेटाबेस प्रतीक्षारत',
+      noAnalyticsTitle: 'गुनासो तथ्याङ्क उपलब्ध छैन',
       noAnalyticsDesc:
-        'Supabase जडान भएपछि अवस्था, वर्ग र वडा चार्ट देखिनेछन्।',
+        'सुरु गर्न गुनासो दर्ता वा ट्र्याक गर्नुहोस्।',
       filterHint: 'फिल्टर गर्न बार थिच्नुहोस्।',
       publishedReferencesTitle: 'आधिकारिक सन्दर्भहरू',
       seeAllInFeed: 'सबै हेर्नुहोस्',

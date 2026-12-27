@@ -39,13 +39,13 @@ export function AdminSettingsTab({ t4 }: AdminSettingsTabProps) {
         </p>
       </section>
 
-      <section className="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-5 flex items-start gap-3">
-        <Info className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
+      <section className="bg-[#F8FAFC] border border-[#DCE2EA] rounded-xl p-5 flex items-start gap-3">
+        <Info className="w-5 h-5 text-[#526071] shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-[#78350F]">
+          <h3 className="text-sm font-bold text-[#0F1E33]">
             {t4.admin.settings.disclaimerCardTitle}
           </h3>
-          <p className="text-xs text-[#78350F] leading-relaxed">
+          <p className="text-xs text-[#526071] leading-relaxed">
             {t4.admin.settings.disclaimerBody}
           </p>
         </div>

@@ -210,7 +210,7 @@ export function ComplaintDetailPage({
           </div>
         )}
 
-        <p className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3.5 py-2.5">
+        <p className="text-xs text-[#64748B] pt-1">
           {t3.complaintDetail.municipalDisclaimer}
         </p>
       </div>
